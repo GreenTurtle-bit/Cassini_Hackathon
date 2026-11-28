@@ -1,0 +1,6 @@
+-	Web App, UI
+-	Builds the interactive web prototype tying the map, percentages, and action checklists together
+-	generates color-coded GeoJSON/map layers (e.g., green/amber/red tiers).
+-	Projected outcome if measures are implemented vs. if ignore 
+-	Designs Before / During / After actions
+-	Builds a simple risk/likelihood score and timeline for a selected Irish region/scenario. 
