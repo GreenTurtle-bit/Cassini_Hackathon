@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Heatwave Watch Ireland – Farm Heatwave Prediction</title>
+
+    <!-- External Stylesheets -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap"
+    >
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER & NAVIGATION
+    ========================================== -->
+
+    <header class="top">
+
+        <a class="brand" href="#overview">
+            Heatwave Watch Ireland
+        </a>
+
+        <!-- Theme & Mobile Menu -->
+        <button id="themeBtn" class="hbtn" type="button" aria-label="Switch colour theme">
+            Night mode
+        </button>
+
+        <button id="menuBtn" class="hbtn" aria-label="Menu">
+            Menu
+        </button>
+
+        <!-- Main Navigation -->
+        <nav id="nav">
+            <a href="#overview">Overview</a>
+            <a href="#land">Land Assessment</a>
+            <a href="#predictions">Predictions</a>
+            <a href="#solutions">Farm Solutions</a>
+            <a href="#finance">Financial Impact</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <!-- User Authentication -->
+        <div id="authBox">
+            <span id="userName"></span>
+
+            <button id="loginBtn" class="hbtn" type="button">
+                Log in
+            </button>
+
+            <button id="signupBtn" class="hbtn" type="button">
+                Sign up
+            </button>
+
+            <button id="logoutBtn" class="hbtn" type="button" hidden>
+                Log out
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         DEMONSTRATION NOTICE
+    ========================================== -->
+
+    <div class="demo-banner">
+        Demonstration data – not real Copernicus measurements or validated predictions.
+    </div>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main>
+
+        <!-- =====================================
+             1. OVERVIEW & DASHBOARD
+        ====================================== -->
+
+        <section class="page" id="overview">
+
+            <!-- Hero Section -->
+            <div class="hero">
+
+                <div>
+                    <h1>
+                        UNDERSTAND YOUR LAND.
+                        PREDICT THE IMPACT.
+                        PROTECT YOUR FARM.
+                    </h1>
+
+                    <p>
+                        Environmental intelligence for Irish farmers.
+                        Monitor changing land conditions, predict heatwave
+                        impacts and discover practical ways to protect your
+                        agricultural environment.
+                    </p>
+
+                    <a class="btn" href="#land">
+                        Assess your farm's vulnerability
+                    </a>
+                </div>
+
+                <!-- Ireland Map -->
+                <div
+                    id="heroMap"
+                    class="map"
+                    aria-label="Map of Ireland">
+                </div>
+
+            </div>
+
+
+            <!-- Platform Features -->
+            <div class="grid3">
+
+                <article class="card">
+                    <h3>How Copernicus data is used</h3>
+
+                    <p>
+                        Satellite-based land data (vegetation cover,
+                        soil index, soil moisture) will be supplied
+                        by our backend and shown for your county.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>What the model adds</h3>
+
+                    <p>
+                        A prediction model, being developed by our team,
+                        will estimate heatwave effects on land, crops,
+                        livestock and wildlife.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>What you can do</h3>
+
+                    <p>
+                        Get practical actions, equipment ideas and a
+                        cost comparison between prevention and
+                        potential losses.
+                    </p>
+                </article>
+
+            </div>
+
+
+            <!-- Dashboard Preview -->
+            <h2>Dashboard preview</h2>
+
+            <div class="card">
+                <canvas id="previewChart" height="110"></canvas>
+
+                <p class="note">
+                    Illustrative demo risk scores.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             2. LAND ASSESSMENT
+        ====================================== -->
+
+        <section class="page" id="land">
+
+            <h2>Land Assessment</h2>
+
+            <div class="two">
+
+                <!-- Farm Information Form -->
+                <form id="landForm" class="card">
+
+                    <label>
+                        County
+                        <select id="county"></select>
+                    </label>
+
+                    <label>
+                        Farm name (optional)
+                        <input id="farmName">
+                    </label>
+
+                    <label>
+                        Land area (hectares)
+                        <input
+                            id="area"
+                            type="number"
+                            min="0"
+                            value="40"
+                        >
+                    </label>
+
+                    <label>
+                        Land type
+                        <select id="landType">
+                            <option>Pasture</option>
+                            <option>Arable</option>
+                            <option>Mixed</option>
+                            <option>Upland / hill</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Crop types
+                        <select id="cropSel" multiple size="4"></select>
+                    </label>
+
+                    <label>
+                        Livestock types
+                        <select id="liveSel" multiple size="4"></select>
+                    </label>
+
+                    <label>
+                        Number of animals
+                        <input
+                            id="animals"
+                            type="number"
+                            min="0"
+                            value="60"
+                        >
+                    </label>
+
+                    <button class="btn" type="submit">
+                        Load environmental data
+                    </button>
+
+                </form>
+
+
+                <!-- Land Location Map -->
+                <div>
+                    <div id="landMap" class="map"></div>
+                </div>
+
+            </div>
+
+
+            <!-- Assessment Results -->
+            <div id="landStatus" class="status" role="status"></div>
+
+            <div id="metrics" class="grid3"></div>
+
+
+            <!-- Copernicus Environmental Data -->
+            <div class="gatebox">
+
+                <div id="copDetail" class="card">
+
+                    <h3>
+                        Copernicus detail: vegetation, soil index and soil moisture
+                        <span class="tag meas">Example (demo)</span>
+                    </h3>
+
+                    <canvas id="copChart" height="110"></canvas>
+
+                    <div
+                        id="copGrid"
+                        class="heat"
+                        aria-label="Example soil moisture map">
+                    </div>
+
+                    <p class="note">
+                        Example of the detailed graph and map
+                        (soil moisture, red = dry). Demo data,
+                        not real Copernicus measurements.
+                    </p>
+
+                </div>
+
+
+                <!-- Login Gate -->
+                <div class="gate" id="copGate">
+
+                    <div class="card">
+                        <b>Log in to see the detailed Copernicus view</b>
+
+                        <br>
+
+                        <button class="btn" id="gateLogin" type="button">
+                            Log in
+                        </button>
+
+                        <button class="btn2" id="gateSignup" type="button">
+                            Create account
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Historical Data & Forecast -->
+            <div id="context" class="card">
+
+                <h3>
+                    Historical data, forecast and data sources
+                    <span class="tag model">Demo data</span>
+                </h3>
+
+                <div id="ctxStatus" class="status" role="status"></div>
+
+                <div class="two">
+
+                    <!-- Historical Data -->
+                    <div>
+                        <h4>Past five summers</h4>
+
+                        <canvas id="histChart"></canvas>
+
+                        <p class="note">
+                            Soil moisture and hottest day, 2021–2025.
+                            Demonstration values, not real records.
+                        </p>
+                    </div>
+
+
+                    <!-- Weather Forecast -->
+                    <div>
+                        <h4>7-day forecast (demo heatwave scenario)</h4>
+
+                        <table id="fcTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Max temperature</th>
+                                    <th>Chance of rain</th>
+                                </tr>
+                            </thead>
+
+                            <tbody></tbody>
+
+                        </table>
+
+                        <p class="note">
+                            Not a real weather forecast.
+                            The live forecast source will be agreed
+                            with the backend team.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Environmental Data Sources -->
+                <div class="grid3">
+
+                    <article class="card">
+                        <h4>Copernicus</h4>
+
+                        <p>
+                            The EU's Earth observation programme.
+                            It is the planned source of vegetation cover,
+                            soil index and soil moisture, supplied
+                            through the backend.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h4>MET eireann</h4>
+
+                        <p>
+                            Alongside Copernicus, this is use to store climate data 
+                            , it can help monitor weather conditions and predict upcomming 
+                            periods of extreme heat and drought, while historical data help 
+                            the model identify heatwave patterns 
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h4>AI2Peat</h4>
+
+                        <p>
+                            The All-Ireland, AI-enhanced Peatland
+                            Monitoring Platform from UCD's CeADAR,
+                            iCRAG and the National Parks and Wildlife
+                            Service. It uses satellite imagery and
+                            machine learning to map and monitor
+                            peatlands, which matters for farms on
+                            or near peat soils.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             3. CROP & LIVESTOCK SENSITIVITY
+        ====================================== -->
+
+        <section class="page" id="calc">
+
+            <h2>Crop and livestock sensitivity calculator</h2>
+
+            <div class="card">
+
+                <p class="note">
+                    Mock results only. Real sensitivity depends on
+                    thresholds, growth stage, duration, humidity and
+                    water availability, which the backend model
+                    will handle.
+                </p>
+
+                <!-- Crop & Livestock Selection -->
+                <div id="rows"></div>
+
+                <button class="btn2" id="addRow" type="button">
+                    Add crop or livestock
+                </button>
+
+
+                <!-- Temperature Inputs -->
+                <div class="two">
+
+                    <label>
+                        Reference temperature (°C)
+                        <input id="refT" type="number" value="18">
+                    </label>
+
+                    <label>
+                        Projected heatwave temperature (°C)
+                        <input id="projT" type="number" value="30">
+                    </label>
+
+                </div>
+
+
+                <!-- Calculate Sensitivity -->
+                <button class="btn" id="runCalc" type="button">
+                    Estimate sensitivity
+                </button>
+
+                <div id="calcOut" class="status"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             4. HEATWAVE DAMAGE PREDICTIONS
+        ====================================== -->
+
+        <section class="page" id="predictions">
+
+            <h2>Heatwave damage prediction</h2>
+
+            <p>
+                <span class="tag meas">Measured</span>
+                data comes from satellite observations.
+
+                <span class="tag model">Model-generated</span>
+                items are predictions.
+            </p>
+
+
+            <!-- Heatwave Risk Map -->
+            <div class="card">
+
+                <h3>
+                    Heatwave risk map
+                    <span class="tag model">Model-generated</span>
+                </h3>
+
+                <label>
+                    Scenario
+                    <select id="scenario"></select>
+                </label>
+
+                <div
+                    id="riskMap"
+                    class="map"
+                    aria-label="Risk map">
+                </div>
+
+                <p class="note">
+                    Click a county. Green = low, amber = moderate,
+                    red = high. Shapes are simplified demo boxes,
+                    not real county boundaries.
+                </p>
+
+                <div id="riskStatus" class="status"></div>
+
+
+                <!-- Risk Score & Timeline -->
+                <div class="two">
+
+                    <div id="riskScore"></div>
+
+                    <div>
+                        <canvas id="timeChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- Impact Comparison -->
+                <h3>
+                    Projected outcome: measures implemented vs ignored
+                </h3>
+
+                <div id="outcome"></div>
+
+                <p class="note">
+                    Tick actions on the Farm Solutions page
+                    to change this projection.
+                </p>
+
+            </div>
+
+
+            <!-- Prediction Results -->
+            <div id="predStatus" class="status"></div>
+
+            <div id="predCards" class="grid2"></div>
+
+
+            <!-- Environmental Impact Charts -->
+            <div class="grid2">
+
+                <div class="card">
+                    <h3>
+                        Severity by area
+                        <span class="tag model">Model-generated</span>
+                    </h3>
+
+                    <canvas id="sevChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h3>Soil moisture (%) trend</h3>
+
+                    <canvas id="trendChart"></canvas>
+
+                    <p class="note">
+                        Measured (observed) then modelled (projected).
+                        Demo data.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             5. FARM SOLUTIONS & EQUIPMENT
+        ====================================== -->
+
+        <section class="page" id="solutions">
+
+            <h2>Protect Your Farm</h2>
+
+            <!-- Progress Tracker -->
+            <div class="card" id="progress"></div>
+
+            <!-- Recommended Actions -->
+            <div id="recs"></div>
+
+
+            <!-- Farm Equipment -->
+            <h2>Farm equipment</h2>
+
+            <p class="note">
+                Costs are illustrative estimates in €, not real product prices.
+            </p>
+
+            <div id="equip" class="grid3"></div>
+
+        </section>
+
+
+        <!-- =====================================
+             6. FINANCIAL IMPACT
+        ====================================== -->
+
+        <section class="page" id="finance">
+
+            <h2>Farm Financial Impact</h2>
+
+            <p class="note">
+                Estimates only, not guaranteed savings.
+                Edit the demo figures (€) to try your own.
+            </p>
+
+
+            <div class="two">
+
+                <!-- Financial Comparison -->
+                <div class="card">
+
+                    <table id="finTable">
+
+                        <thead>
+                            <tr>
+                                <th>Cost</th>
+                                <th>Without prevention</th>
+                                <th>With prevention</th>
+                            </tr>
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                    <label>
+                        Cost of preventative equipment (€)
+                        <input id="finEquip" type="number">
+                    </label>
+
+                </div>
+
+
+                <!-- Financial Results -->
+                <div class="card" id="finResult"></div>
+
+            </div>
+
+
+            <!-- Financial Chart -->
+            <div class="card">
+                <canvas id="finChart" height="90"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             7. MEMBERS ONLY
+        ====================================== -->
+
+        <section class="page" id="locked">
+
+            <h2>Members only</h2>
+
+            <div class="card">
+
+                <p>
+                    Log in or create a free demo account to use
+                    Farm Solutions and Financial Impact.
+                </p>
+
+                <button class="btn" id="lockLogin" type="button">
+                    Log in
+                </button>
+
+                <button class="btn2" id="lockSignup" type="button">
+                    Create account
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             8. ABOUT THE PROJECT
+        ====================================== -->
+
+        <section class="page" id="about">
+
+            <h2>About</h2>
+
+            <div class="card">
+
+                <p>
+                    This is a hackathon frontend prototype.
+                    All values are demonstration data.
+                    The backend and prediction model are developed
+                    by teammates and will connect through
+                    <code>api.js</code>.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         LOGIN & SIGNUP DIALOG
+    ========================================== -->
+
+    <dialog id="authDialog">
+
+        <form id="authForm">
+
+            <h3 id="authTitle">Log in</h3>
+
+            <p class="note">
+                Demo accounts are stored only in this browser
+                and are not secure. Don't use a real password.
+            </p>
+
+            <label id="nameRow">
+                Name
+                <input id="authName" autocomplete="name">
+            </label>
+
+            <label>
+                Email
+                <input
+                    id="authEmail"
+                    type="email"
+                    autocomplete="email"
+                    required
+                >
+            </label>
+
+            <label>
+                Password
+                <input
+                    id="authPass"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </label>
+
+            <div id="authErr" class="status err" role="alert"></div>
+
+            <button class="btn" type="submit" id="authSubmit">
+                Log in
+            </button>
+
+            <button class="btn2" type="button" id="authCancel">
+                Cancel
+            </button>
+
+            <p class="note">
+                <a href="#" id="authSwitch"></a>
+            </p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+        Frontend prototype · Demo data · Planned data source: Copernicus
+    </footer>
+
+
+    <!-- =========================================
+         EXTERNAL JAVASCRIPT LIBRARIES
+    ========================================== -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+
+    <!-- =========================================
+         PROJECT JAVASCRIPT FILES
+    ========================================== -->
+
+    <script src="mock-data.js?v=3"></script>
+    <script src="api.js?v=3"></script>
+    <script src="script.js?v=3"></script>
+
+</body>
+</html>
