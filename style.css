@@ -1,0 +1,617 @@
+
+/* =================================
+   1. COLOUR VARIABLES
+================================= */
+
+:root {
+    /* Brand colours */
+    --green: #ffffff;
+    --moss: #668B5B;
+    --red: #E04435;
+    --white: #FFFFFF;
+
+    /* Main backgrounds */
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+
+    /* Text colours */
+    --ink: #17261E;
+    --note: #47584D;
+    --accent: #17432F;
+
+    /* Header */
+    --head-bg: #FFFFFF;
+    --head-ink: #17432F;
+    --head-line: #668B5B;
+
+    /* Hero section */
+    --hero-bg: #FFFFFF;
+    --hero-ink: #17432F;
+
+    /* Buttons */
+    --hbtn-bg: #17432F;
+    --hbtn-ink: #FFFFFF;
+
+    /* Banner */
+    --banner-bg: #FFFFFF;
+
+    /* Stage headings */
+    --stage-bg: #FFFFFF;
+    --stage-ink: #17432F;
+
+    /* Borders and lines */
+    --line: #D5DED3;
+}
+
+
+/* Dark theme */
+
+:root[data-theme="dark"] {
+    /* Main backgrounds */
+    --bg: #0C1812;
+    --surface: #14261C;
+
+    /* Text colours */
+    --ink: #E8F0EA;
+    --note: #A9BBAE;
+    --accent: #9CC48F;
+
+    /* Header */
+    --head-bg: #17432F;
+    --head-ink: #FFFFFF;
+    --head-line: #17432F;
+
+    /* Hero section */
+    --hero-bg: #17432F;
+    --hero-ink: #FFFFFF;
+
+    /* Buttons */
+    --hbtn-bg: #FFFFFF;
+    --hbtn-ink: #17432F;
+
+    /* Banner */
+    --banner-bg: #668B5B;
+
+    /* Stage headings */
+    --stage-bg: #17432F;
+    --stage-ink: #FFFFFF;
+
+    /* Borders and lines */
+    --line: #2C4A39;
+}
+
+
+/* =================================
+   2. GLOBAL SETTINGS
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    transition: background .2s, color .2s;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Source Serif 4", Georgia, serif;
+    line-height: 1.15;
+}
+
+h4 {
+    margin: .2rem 0 .6rem;
+}
+
+html {
+    background: #FFFFFF;
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    background: #0C1812;
+    color-scheme: dark;
+}
+
+
+/* =================================
+   3. HEADER & NAVIGATION
+================================= */
+
+.top {
+    background: var(--head-bg);
+    border-bottom: 3px solid var(--head-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .8rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
+}
+
+.brand {
+    color: var(--head-ink);
+    font: 700 1.2rem "Source Serif 4", serif;
+    text-decoration: none;
+}
+
+nav a {
+    color: var(--head-ink);
+    text-decoration: none;
+    margin-left: 1.2rem;
+    padding: .3rem 0;
+    border-bottom: 3px solid transparent;
+}
+
+nav a.on,
+nav a:hover {
+    border-color: var(--moss);
+}
+
+#menuBtn {
+    display: none;
+}
+
+#authBox {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    color: var(--head-ink);
+    flex-wrap: wrap;
+}
+
+
+/* =================================
+   4. BUTTONS
+================================= */
+
+.hbtn {
+    background: none;
+    color: var(--head-ink);
+    border: 1px solid var(--head-ink);
+    padding: .3rem .7rem;
+    border-radius: 6px;
+    font: 600 .9rem inherit;
+    cursor: pointer;
+}
+
+.btn,
+.btn2 {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    padding: .7rem 1.2rem;
+    font: 700 1rem inherit;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: .8rem;
+}
+
+.btn {
+    background: var(--green);
+    color: var(--white);
+    border: 1px solid var(--moss);
+}
+
+.hero .btn {
+    background: var(--hbtn-bg);
+    color: var(--hbtn-ink);
+}
+
+.btn2 {
+    background: var(--moss);
+    color: var(--ink);
+}
+
+
+/* =================================
+   5. ACCESSIBILITY
+================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+}
+
+.lock::after {
+    content: " \1F512";
+}
+
+
+/* =================================
+   6. DEMO BANNER
+================================= */
+
+.demo-banner {
+    border-bottom: 1px solid var(--moss);
+    background: var(--banner-bg);
+    color: var(--ink);
+    text-align: center;
+    padding: .3rem;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+
+/* =================================
+   7. MAIN LAYOUT
+================================= */
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 1.5rem;
+}
+
+.page {
+    display: none;
+}
+
+.page.show {
+    display: block;
+}
+
+
+/* =================================
+   8. HERO SECTION
+================================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+    border: 1px solid var(--moss);
+    border-radius: 14px;
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.9rem);
+    margin: 0 0 1rem;
+}
+
+
+/* =================================
+   9. CARDS & GRID LAYOUTS
+================================= */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--moss);
+    border-radius: 10px;
+    padding: 1.2rem;
+}
+
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+
+/* =================================
+   10. MAPS
+================================= */
+
+.map {
+    height: 340px;
+    border-radius: 10px;
+    border: 2px solid var(--moss);
+}
+
+
+/* =================================
+   11. FORMS & INPUTS
+================================= */
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .8rem;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    padding: .5rem;
+    margin-top: .25rem;
+    border: 1px solid var(--moss);
+    border-radius: 6px;
+    font: inherit;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+input[type=checkbox] {
+    display: inline-block;
+    width: auto;
+    margin: 0 .4rem 0 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: .5rem;
+    margin-bottom: .4rem;
+}
+
+
+/* =================================
+   12. STATUS & INFORMATION
+================================= */
+
+.note {
+    font-size: .9rem;
+    color: var(--note);
+}
+
+.status {
+    margin: .8rem 0;
+    font-weight: 600;
+}
+
+.status.err {
+    color: var(--red);
+}
+
+.tag {
+    padding: .1rem .5rem;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.meas {
+    background: var(--moss);
+    color: var(--ink);
+}
+
+.model {
+    background: var(--green);
+    color: var(--white);
+}
+
+
+/* =================================
+   13. RISK LEVELS & METRICS
+================================= */
+
+.sev {
+    font-weight: 700;
+    padding: .15rem .6rem;
+    border-radius: 6px;
+}
+
+.Low {
+    background: var(--moss);
+    color: var(--ink);
+}
+
+.Moderate {
+    background: #F2D98B;
+    color: var(--ink);
+}
+
+.High {
+    background: var(--red);
+    color: var(--white);
+}
+
+.metric b {
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+
+/* =================================
+   14. TABLES
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+th,
+td {
+    padding: .4rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+
+/* =================================
+   15. STAGES & RESULTS
+================================= */
+
+.stage {
+    margin-bottom: 1.2rem;
+}
+
+.stage h3 {
+    background: var(--stage-bg);
+    color: var(--stage-ink);
+    border: 1px solid var(--moss);
+    border-left: 5px solid var(--moss);
+    padding: .5rem 1rem;
+    border-radius: 8px;
+}
+
+.big {
+    font: 700 2rem "Source Serif 4", serif;
+}
+
+.neg {
+    color: var(--red);
+}
+
+.pos {
+    color: var(--accent);
+}
+
+
+/* =================================
+   16. PROGRESS BARS
+================================= */
+
+.bar {
+    height: 18px;
+    border-radius: 9px;
+    background: var(--line);
+    overflow: hidden;
+    margin: .3rem 0 .8rem;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+}
+
+
+/* =================================
+   17. LOGIN & AUTHENTICATION
+================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+dialog {
+    border: 2px solid var(--moss);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    max-width: 380px;
+    width: 92%;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, .5);
+}
+
+.gatebox {
+    position: relative;
+    margin: 1rem 0;
+}
+
+.gatebox.locked #copDetail {
+    filter: blur(8px);
+    user-select: none;
+}
+
+.gate {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.gatebox.locked .gate {
+    display: flex;
+}
+
+
+/* =================================
+   18. HEATMAP
+================================= */
+
+.heat {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2px;
+    margin-top: 1rem;
+}
+
+.heat i {
+    aspect-ratio: 1;
+    border-radius: 2px;
+}
+
+
+/* =================================
+   19. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--note);
+}
+
+
+/* =================================
+   20. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 760px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+
+    #menuBtn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+    }
+
+    nav.open {
+        display: block;
+    }
+
+    nav a {
+        display: block;
+        margin: .4rem 0;
+    }
+}
+
+
+/* =================================
+   21. REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+}
